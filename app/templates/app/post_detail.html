@@ -1,0 +1,43 @@
+{% extends "app/base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col s12">
+        <a href="{% url 'category_detail' post.category.id %}" class="btn-flat"><i class="material-icons left">arrow_back</i>Назад в категорию</a>
+        
+        <div class="card blue lighten-5" style="padding: 20px; margin-top: 15px;">
+            <span class="blue-text text-darken-4" style="font-weight: bold;">{{ post.author.username }}</span>
+            <span class="grey-text right">{{ post.created_at|date:"d.m.Y H:i" }}</span>
+            <p style="font-size: 1.3rem; margin: 15px 0;">{{ post.text }}</p>
+            <div style="display: flex; justify-content: space-between;">
+                <a href="{% url 'like_post' post.id %}" class="btn-small red white-text"><i class="material-icons left">thumb_up</i>{{ post.total_likes }}</a>
+                {% if post.author == user %}
+                    <a href="{% url 'delete_post' post.id %}" class="btn red">Удалить пост</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; margin-left: 20px;">
+            <h5>Комментарии</h5>
+            <div class="card" style="padding: 15px;">
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ form.text }}
+                    <button type="submit" class="btn blue" style="margin-top: 10px;">Комментировать</button>
+                </form>
+            </div>
+
+            {% for comment in comments %}
+                <div class="card grey lighten-4" style="padding: 15px; margin-top: 10px;">
+                    <span style="font-weight: bold;">{{ comment.author.username }}</span>
+                    <span class="grey-text right" style="font-size: 0.8rem;">{{ comment.created_at|date:"d.m.Y H:i" }}</span>
+                    <p>{{ comment.text }}</p>
+                    <a href="{% url 'like_comment' comment.id %}" class="btn-small btn-flat grey lighten-3"><i class="material-icons left pink-text">favorite</i>{{ comment.total_likes }}</a>
+                    {% if comment.author == user %}
+                        <a href="{% url 'delete_comment' comment.id %}" class="red-text right"><i class="material-icons">delete</i></a>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

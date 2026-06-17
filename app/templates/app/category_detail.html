@@ -1,0 +1,42 @@
+{% extends "app/base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col s12">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h4>Категория: <span class="blue-text">{{ category.name }}</span></h4>
+            <a href="{% url 'delete_category' category.id %}" class="btn red"><i class="material-icons left">delete</i>Удалить категорию</a>
+        </div>
+        <p class="flow-text grey-text">{{ category.description }}</p>
+        <div class="divider"></div>
+
+        <div class="card" style="padding: 20px; margin-top: 20px;">
+            <h5>Создать новое обсуждение (пост)</h5>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.text }}
+                <button type="submit" class="btn blue" style="margin-top: 10px;">Опубликовать</button>
+            </form>
+        </div>
+
+        <h5>Посты в обсуждении:</h5>
+        {% for post in posts %}
+            <div class="card white" style="padding: 20px;">
+                <span class="blue-text" style="font-weight: bold;">{{ post.author.username }}</span>
+                <span class="grey-text right">{{ post.created_at|date:"d.m.Y H:i" }}</span>
+                <p style="font-size: 1.2rem; margin: 15px 0;">{{ post.text }}</p>
+                <div class="card-action" style="padding: 10px 0 0 0; display: flex; justify-content: space-between;">
+                    <div>
+                        <a href="{% url 'post_detail' post.id %}" class="btn-small blue white-text">Перейти в обсуждения ({{ post.comments.count }})</a>
+                        <a href="{% url 'like_post' post.id %}" class="btn-small red white-text" style="margin-left: 10px;"><i class="material-icons left">thumb_up</i>{{ post.total_likes }}</a>
+                    </div>
+                    {% if post.author == user %}
+                        <a href="{% url 'delete_post' post.id %}" class="red-text"><i class="material-icons">delete</i></a>
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <p class="grey-text">Постов пока нет.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

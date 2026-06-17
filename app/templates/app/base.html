@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Форум{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="blue-grey lighten-5">
+    <nav class="blue darken-3">
+        <div class="nav-wrapper container">
+            <a href="{% url 'forum_home' %}" class="brand-logo"><i class="material-icons">forum</i>ДевФорум</a>
+            <ul id="nav-mobile" class="right hide-on-med-and-down">
+                <li><a href="{% url 'forum_home' %}">Главная</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'profile' %}">Привет, {{ user.username }}</a></li>
+                    <li><a href="{% url 'logout' %}" class="btn red darken-1">Выйти</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Войти</a></li>
+                    <li><a href="{% url 'register' %}" class="btn green">Регистрация</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+    <div class="container" style="margin-top: 30px; margin-bottom: 50px;">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
